@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine ❤️</title>
+    <style>
+        body{
+            margin:0;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#ff4e8a,#ff9eb5);
+            font-family:Arial, sans-serif;
+            overflow:hidden;
+        }
+        .card{
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            width:320px;
+        }
+        h1{color:#ff4e8a;}
+        p{font-size:18px;}
+        button{
+            padding:12px 25px;
+            border:none;
+            border-radius:25px;
+            font-size:16px;
+            cursor:pointer;
+            margin:10px;
+        }
+        #yes{
+            background:#ff4e8a;
+            color:white;
+        }
+        #no{
+            background:black;
+            color:white;
+            position:fixed; /* keep relative to viewport */
+        }
+        .footer{
+            position:fixed;
+            bottom:10px;
+            width:100%;
+            text-align:center;
+            color:#ff4e8a;
+            font-size:14px;
+        }
+        .outer{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+
+<div class="outer">
+    <div class="card">
+    <h1>Hey My Love 💖</h1>
+    <p>Every smile of yours feels like home.  
+    Every moment with you feels like magic.</p>
+    <h2>Will you be my Valentine? ❤️</h2>
+    <button id="yes" onclick="yesClicked()">Yes ❤️</button>
+    <button id="no">No 💔</button>
+    </div>
+       <h1 class="footer">💖 FROM ANANYA NIM</h1>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById('no');
+
+    noBtn.addEventListener('mouseover', () => {
+        // Compute max allowed positions so the button stays fully inside the viewport
+        const btnW = noBtn.offsetWidth;
+        const btnH = noBtn.offsetHeight;
+        const padding = 8; // small padding from edges
+        const maxLeft = Math.max(0, window.innerWidth - btnW - padding);
+        const maxTop = Math.max(0, window.innerHeight - btnH - padding);
+        const left = Math.random() * maxLeft;
+        const top = Math.random() * maxTop;
+        noBtn.style.left = left + 'px';
+        noBtn.style.top = top + 'px';
+    });
+
+    function yesClicked(){
+        // Show a simple page with the heart image on top and the requested text below
+        // Background is transparent and Back button removed per request
+        document.body.innerHTML = `
+            <div style="min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;background:transparent;margin:0;">
+                <img src="Red-Heart-Emoji-removebg-preview.png" alt="heart" style="max-width:320px;width:100%;height:auto;display:block;margin-bottom:20px;">
+                <h1 style="color:yellow;text-align:center;font-size:38px;margin:0;">Yayyy! 💖 I love you! </h1>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
